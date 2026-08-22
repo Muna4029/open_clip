@@ -15,13 +15,13 @@ jobs:
         job: [1, 2, 3, 4]
     runs-on: ${{ matrix.os }}
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v3
       with:
         fetch-depth: 0
         ref: ${{ inputs.manual_revision_test }}
     - name: Set up Python ${{ matrix.python }}
       id: pythonsetup
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@v4
       with:
         python-version: ${{ matrix.python }}
         cache: pip
@@ -32,7 +32,7 @@ jobs:
           requirements*
     - name: Venv cache
       id: venv-cache
-      uses: actions/cache@v6
+      uses: actions/cache@v3
       with:
         path: .env
         key: venv-${{ matrix.os }}-${{ steps.pythonsetup.outputs.python-version 
@@ -43,7 +43,7 @@ jobs:
           venv-${{ matrix.os }}-
           venv-
     - name: Pytest durations cache
-      uses: actions/cache@v6
+      uses: actions/cache@v3
       with:
         path: .test_durations
         key: test_durations-${{ matrix.os }}-${{ 
@@ -80,7 +80,7 @@ jobs:
         OPEN_CLIP_TEST_REG_MODELS=models_gh_runner.txt python -m pytest           -x -s -v           --store-durations           --durations-path durations_2           --clean-durations           -m "regression_test"           tests
         jq -s -S 'add' durations_* > .test_durations
     - name: Collect pytest durations
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@v4
       with:
         name: pytest_durations_${{ matrix.os }}-${{ matrix.python }}-${{ 
           matrix.job }}
